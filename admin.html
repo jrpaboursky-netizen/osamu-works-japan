@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0c">
+<title>ADMIN | OSAMU WORKS JAPAN</title>
+<style>
+:root{--bg:#0c0c0c;--panel:#151515;--line:#292929;--red:#e23b32;--muted:#aaa;--white:#f4f1eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}.wrap{width:min(900px,92%);margin:auto}header{border-bottom:1px solid var(--line);padding:20px 0}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--red)}main{padding:35px 0 70px}h1{font-size:30px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.panel{background:var(--panel);border:1px solid var(--line);padding:22px;margin-top:20px}.field{display:grid;gap:7px;margin:14px 0}label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#bbb}input,select,textarea{width:100%;padding:13px;background:#0d0d0d;color:var(--white);border:1px solid #393939;border-radius:2px;font:14px Arial}textarea{min-height:110px;resize:vertical}button,.button{border:0;background:var(--red);color:white;padding:13px 17px;font-weight:bold;letter-spacing:1px;cursor:pointer;display:inline-block}button.secondary{background:#292929}button.danger{background:#792c27}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.message{margin-top:12px;font-size:13px;line-height:1.5;color:#e7b0aa}.hidden{display:none!important}.item{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:100px 1fr;gap:15px}.item img{width:100px;height:75px;object-fit:cover;background:#080808}.item h3{margin:0 0 7px;font-size:15px}.item p{margin:0;color:#aaa;font-size:12px;line-height:1.5}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.small{font-size:10px;color:#999;letter-spacing:1px}@media(max-width:520px){.panel{padding:16px}.item{grid-template-columns:82px 1fr}.item img{width:82px;height:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">OSAMU <span>WORKS</span> JAPAN</a> <span class="small"> / PRIVATE ADMIN</span></div></header>
+<main class="wrap">
+<div class="topline"><div><h1>ADMIN DASHBOARD</h1><p class="muted">Manage the Osamu Works Japan vehicle collection.</p></div><a class="small" href="/">VIEW PUBLIC WEBSITE ↗</a></div>
+<section id="loginPanel" class="panel">
+<h2>ADMIN LOGIN</h2>
+<p class="muted">Sign in with the admin email and password created in Supabase Authentication.</p>
+<form id="loginForm">
+<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button type="submit">SIGN IN</button>
+</form><div id="loginMessage" class="message" role="status"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="topline"><h2 id="formTitle">ADD NEW VEHICLE</h2><button id="logoutBtn" class="secondary" type="button">LOG OUT</button></div>
+<form id="vehicleForm">
+<input id="vehicleId" type="hidden">
+<div class="field"><label for="imageFile">Vehicle photo (max 5 MB)</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+<div class="field"><label for="name">Name</label><input id="name" maxlength="120" required></div>
+<div class="field"><label for="type">Type</label><input id="type" maxlength="80" required></div>
+<div class="field"><label for="model">Model</label><input id="model" maxlength="100" required></div>
+<div class="field"><label for="value">Value</label><input id="value" maxlength="80" placeholder="e.g. $25,000"></div>
+<div class="field"><label for="status">Status</label><select id="status" required><option value="available">Available</option><option value="forsale">For Sale</option><option value="unavailable">Unavailable</option><option value="notforsale">Not For Sale</option></select></div>
+<div class="field"><label for="description">Description</label><textarea id="description" maxlength="3000"></textarea></div>
+<div class="actions"><button id="saveBtn" type="submit">SAVE VEHICLE</button><button id="cancelEdit" class="secondary hidden" type="button">CANCEL EDIT</button></div>
+<div id="formMessage" class="message" role="status"></div>
+</form>
+</div>
+<div class="panel"><h2>VEHICLE COLLECTION</h2><div id="vehicleList" class="muted">Loading...</div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://ovdfaocwgrhgggulgmdy.supabase.co";
+const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
+const ADMIN_UID="f5c289d5-c774-410a-a155-d4e1abd9c070";
+const BUCKET="vehicle-images";
+const $=id=>document.getElementById(id);
+let db=null,editingImageUrl=null;
+function msg(id,text){$(id).textContent=text;}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fileExt(file){const ext=(file.name.split(".").pop()||"jpg").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";}
+async function init(){
+ if(!window.supabase||SUPABASE_ANON_KEY.includes("PASTE_YOUR")){msg("loginMessage","Setup required: add your Supabase publishable/anon key to this file first.");return;}
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await db.auth.getSession();
+ if(session) await showDashboard(session.user);
+}
+async function showDashboard(user){
+ if(user.id!==ADMIN_UID){await db.auth.signOut();$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");msg("loginMessage","This account is not authorized to use this admin dashboard.");return;}
+ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadList();
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();msg("loginMessage","Signing in...");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){msg("loginMessage",error.message);return;}await showDashboard(data.user);
+});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("loginForm").reset();});
+function resetForm(){ $("vehicleForm").reset();$("vehicleId").value="";editingImageUrl=null;$("imageFile").required=true;$("formTitle").textContent="ADD NEW VEHICLE";$("saveBtn").textContent="SAVE VEHICLE";$("cancelEdit").classList.add("hidden");msg("formMessage","");}
+$("cancelEdit").addEventListener("click",resetForm);
+$("vehicleForm").addEventListener("submit",async e=>{
+ e.preventDefault();msg("formMessage","Saving vehicle...");
+ const id=$("vehicleId").value||crypto.randomUUID();
+ const file=$("imageFile").files[0];
+ let imageUrl=editingImageUrl;
+ if(file){
+  if(file.size>5*1024*1024){msg("formMessage","Image exceeds the 5 MB limit.");return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){msg("formMessage","Use JPG, PNG, or WebP images only.");return;}
+  const path=`${id}/${Date.now()}.${fileExt(file)}`;
+  const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError){msg("formMessage","Image upload failed: "+uploadError.message);return;}
+  const {data}=db.storage.from(BUCKET).getPublicUrl(path);imageUrl=data.publicUrl;
+ }
+ if(!imageUrl){msg("formMessage","Please choose a vehicle photo.");return;}
+ const payload={name:$("name").value.trim(),type:$("type").value.trim(),model:$("model").value.trim(),value:$("value").value.trim(),status:$("status").value,description:$("description").value.trim(),image_url:imageUrl};
+ let result;
+ if($("vehicleId").value){result=await db.from("vehicles").update(payload).eq("id",$("vehicleId").value);}
+ else{result=await db.from("vehicles").insert({id,...payload});}
+ if(result.error){msg("formMessage","Save failed: "+result.error.message);return;}
+ resetForm();msg("formMessage","Vehicle saved successfully.");await loadList();
+});
+async function loadList(){
+ const {data,error}=await db.from("vehicles").select("*").order("created_at",{ascending:false});
+ if(error){$("vehicleList").textContent="Could not load vehicles: "+error.message;return;}
+ if(!data.length){$("vehicleList").textContent="No vehicles have been added yet.";return;}
+ $("vehicleList").innerHTML=data.map(v=>`<article class="item"><img src="${safe(v.image_url)}" alt=""><div><h3>${safe(v.name)}</h3><p>${safe(v.type)} · ${safe(v.model)} · ${safe(v.status)}<br>${safe(v.value||"")}<br>${safe(v.description||"")}</p><div class="actions"><button type="button" class="secondary" data-edit="${safe(v.id)}">EDIT</button><button type="button" class="danger" data-delete="${safe(v.id)}">DELETE</button></div></div></article>`).join("");
+}
+$("vehicleList").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-edit]")?.dataset.edit;
+ const del=e.target.closest("[data-delete]")?.dataset.delete;
+ if(edit){
+  const {data,error}=await db.from("vehicles").select("*").eq("id",edit).single();if(error){msg("formMessage",error.message);return;}
+  $("vehicleId").value=data.id;$("name").value=data.name;$("type").value=data.type;$("model").value=data.model;$("value").value=data.value||"";$("status").value=data.status;$("description").value=data.description||"";editingImageUrl=data.image_url;$("imageFile").required=false;$("formTitle").textContent="EDIT VEHICLE";$("saveBtn").textContent="UPDATE VEHICLE";$("cancelEdit").classList.remove("hidden");msg("formMessage","Leave photo empty to keep the current image.");window.scrollTo({top:0,behavior:"smooth"});
+ }
+ if(del){
+  if(!confirm("Delete this vehicle entry?"))return;
+  const {data,error}=await db.from("vehicles").select("image_url").eq("id",del).single();if(error){alert(error.message);return;}
+  const {error:deleteError}=await db.from("vehicles").delete().eq("id",del);if(deleteError){alert(deleteError.message);return;}
+  // The database row is removed. The old image may be cleaned up from Storage later.
+  await loadList();
+ }
+});
+init();
+</script>
+</body>
+</html>
