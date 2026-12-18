@@ -5,391 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c0c0c">
 <title>OSAMU WORKS JAPAN</title>
-
 <style>
-:root{
-  --bg:#0c0c0c;
-  --panel:#151515;
-  --line:#292929;
-  --red:#d71920;
-  --white:#f5f5f5;
-  --muted:#999;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-a{color:inherit;text-decoration:none}
-header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(12,12,12,.96);
-  border-bottom:1px solid var(--line);
-}
-.nav{
-  max-width:1200px;
-  margin:auto;
-  padding:20px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo{
-  font-weight:900;
-  letter-spacing:2px;
-  font-size:17px;
-}
-.logo span{color:var(--red)}
-nav{display:flex;gap:25px}
-nav a{
-  color:#bbb;
-  font-size:12px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-nav a:hover{color:white}
-.hero{
-  min-height:570px;
-  padding:110px 8%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  border-bottom:1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 80% 40%,rgba(215,25,32,.13),transparent 45%);
-}
-.eyebrow{
-  color:var(--red);
-  letter-spacing:4px;
-  font-size:11px;
-  font-weight:bold;
-}
-.hero h1{
-  max-width:850px;
-  font-size:clamp(45px,9vw,105px);
-  line-height:.92;
-  letter-spacing:-5px;
-  margin:25px 0;
-  font-weight:900;
-}
-.hero h1 span{color:var(--red)}
-.hero p{
-  max-width:580px;
-  color:#aaa;
-  line-height:1.8;
-  font-size:14px;
-}
-.section{
-  max-width:1200px;
-  margin:auto;
-  padding:85px 5%;
-}
-.section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  margin-bottom:35px;
-}
-.section-heading h2{
-  font-size:clamp(30px,5vw,52px);
-  margin:10px 0 0;
-  letter-spacing:-2px;
-}
-.section-heading p{
-  color:var(--muted);
-  font-size:12px;
-}
-.vehicle-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-.vehicle-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  overflow:hidden;
-}
-.vehicle-card img{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  display:block;
-  background:#222;
-}
-.vehicle-info{padding:20px}
-.vehicle-info h3{
-  margin:0 0 10px;
-  font-size:20px;
-}
-.vehicle-meta{
-  color:var(--red);
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.vehicle-info p{
-  color:#999;
-  font-size:12px;
-  line-height:1.7;
-}
-.vehicle-value{
-  margin-top:15px;
-  font-weight:bold;
-  font-size:14px;
-}
-.vehicle-status{
-  display:inline-block;
-  margin-top:12px;
-  padding:6px 9px;
-  border:1px solid #444;
-  color:#ccc;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.empty{
-  grid-column:1/-1;
-  padding:50px 20px;
-  text-align:center;
-  color:#777;
-  border:1px dashed #333;
-  font-size:13px;
-}
-.price-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-}
-.price-card{
-  padding:25px;
-  background:var(--panel);
-  border:1px solid var(--line);
-}
-.price-card h3{
-  color:#999;
-  font-size:11px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.price-card strong{
-  display:block;
-  margin-top:15px;
-  font-size:25px;
-}
-.about{
-  background:#111;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.about-content{
-  max-width:800px;
-  margin:auto;
-  text-align:center;
-}
-.about-content h2{
-  font-size:clamp(30px,5vw,55px);
-  letter-spacing:-2px;
-}
-.about-content p{
-  color:#aaa;
-  line-height:2;
-  font-size:14px;
-}
-footer{
-  padding:35px 5%;
-  text-align:center;
-  color:#666;
-  font-size:11px;
-  letter-spacing:1px;
-}
-@media(max-width:800px){
-  .vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .price-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
-  .nav{padding:18px 5%}
-  nav{gap:12px}
-  nav a{font-size:9px}
-  .hero{min-height:480px;padding:80px 7%}
-  .hero h1{letter-spacing:-3px}
-  .vehicle-grid{grid-template-columns:1fr}
-  .vehicle-card img{height:220px}
-  .section{padding:65px 6%}
-  .section-heading{display:block}
-  .price-grid{grid-template-columns:repeat(2,1fr)}
-  .price-card{padding:18px}
-  .price-card strong{font-size:21px}
-}
+:root{--bg:#0c0c0c;--panel:#151515;--line:#292929;--red:#d71920;--white:#f5f5f5;--muted:#999}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:10;background:rgba(12,12,12,.96);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:2px;font-size:17px}.logo span{color:var(--red)}nav{display:flex;gap:25px}nav a{color:#bbb;font-size:12px;letter-spacing:1px;text-transform:uppercase}nav a:hover{color:white}
+.hero{min-height:570px;padding:110px 8%;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 40%,rgba(215,25,32,.13),transparent 45%)}
+.eyebrow{color:var(--red);letter-spacing:4px;font-size:11px;font-weight:bold}.hero h1{max-width:850px;font-size:clamp(45px,9vw,105px);line-height:.92;letter-spacing:-5px;margin:25px 0;font-weight:900}.hero h1 span{color:var(--red)}.hero p{max-width:580px;color:#aaa;line-height:1.8;font-size:14px}
+.section{max-width:1200px;margin:auto;padding:85px 5%}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:35px}
+.section-heading h2{font-size:clamp(30px,5vw,52px);margin:10px 0 0;letter-spacing:-2px}.section-heading p{color:var(--muted);font-size:12px}
+.vehicle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.vehicle-card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.vehicle-card img{width:100%;height:210px;object-fit:cover;display:block;background:#222}.vehicle-info{padding:20px}.vehicle-info h3{margin:0 0 10px;font-size:20px}
+.vehicle-meta{color:var(--red);font-size:10px;letter-spacing:2px;text-transform:uppercase}.vehicle-info p{color:#999;font-size:12px;line-height:1.7}
+.vehicle-value{margin-top:15px;font-weight:bold;font-size:14px}.vehicle-status{display:inline-block;margin-top:12px;padding:6px 9px;border:1px solid #444;color:#ccc;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.empty{grid-column:1/-1;padding:50px 20px;text-align:center;color:#777;border:1px dashed #333;font-size:13px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price-card{padding:25px;background:var(--panel);border:1px solid var(--line)}
+.price-card h3{color:#999;font-size:11px;letter-spacing:2px;text-transform:uppercase}.price-card strong{display:block;margin-top:15px;font-size:25px}
+.about{background:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-content{max-width:800px;margin:auto;text-align:center}
+.about-content h2{font-size:clamp(30px,5vw,55px);letter-spacing:-2px}.about-content p{color:#aaa;line-height:2;font-size:14px}
+footer{padding:35px 5%;text-align:center;color:#666;font-size:11px;letter-spacing:1px}
+@media(max-width:800px){.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.nav{padding:18px 5%}nav{gap:12px}nav a{font-size:9px}.hero{min-height:480px;padding:80px 7%}.hero h1{letter-spacing:-3px}.vehicle-grid{grid-template-columns:1fr}.vehicle-card img{height:220px}.section{padding:65px 6%}.section-heading{display:block}.price-grid{grid-template-columns:repeat(2,1fr)}.price-card{padding:18px}.price-card strong{font-size:21px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="nav">
-    <a class="logo" href="#">OSAMU <span>WORKS</span></a>
-    <nav>
-      <a href="#collection">Collection</a>
-      <a href="#price">Price List</a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="eyebrow">JAPANESE AUTOMOTIVE CULTURE</div>
-  <h1>WE WRITE<br>THE <span>BLUEPRINT.</span></h1>
-  <p>
-    NOT BUILT TO FOLLOW. BUILT TO SET THE STANDARD.
-  </p>
-</section>
-
-<section class="section" id="collection">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">OUR COLLECTION</div>
-      <h2>VEHICLE LINEUP.</h2>
-    </div>
-    <p>OSAMU WORKS JAPAN</p>
-  </div>
-
-  <div class="vehicle-grid" id="vehicleGrid">
-    <div class="empty">Loading vehicle collection...</div>
-  </div>
-</section>
-
-<section class="section" id="price">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">OUR SERVICES</div>
-      <h2>PRICE LIST.</h2>
-    </div>
-  </div>
-
-  <div class="price-grid">
-    <div class="price-card">
-      <h3>Bodykit</h3>
-      <strong>$450</strong>
-    </div>
-    <div class="price-card">
-      <h3>Vinyls</h3>
-      <strong>$100</strong>
-    </div>
-    <div class="price-card">
-      <h3>Service</h3>
-      <strong>$6 / Component</strong>
-    </div>
-    <div class="price-card">
-      <h3>Repaint</h3>
-      <strong>$208</strong>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="section">
-    <div class="about-content">
-      <div class="eyebrow">ABOUT US</div>
-      <h2>OSAMU WORKS JAPAN.</h2>
-      <p>
-        We don't build by the book, we write the blueprint.
-        Others copy the shape, but they can't replicate the soul.
-        Welcome To Osamu Works Japan, where idea cost a fortune
-        because perfection has no discount.
-      </p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © OSAMU WORKS JAPAN — ALL RIGHTS RESERVED.
-</footer>
-
+<header><div class="nav"><a class="logo" href="#">OSAMU <span>WORKS</span></a><nav><a href="#collection">Collection</a><a href="#price">Price List</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="eyebrow">JAPANESE AUTOMOTIVE CULTURE</div><h1>WE WRITE<br>THE <span>BLUEPRINT.</span></h1><p>NOT BUILT TO FOLLOW. BUILT TO SET THE STANDARD.</p></section>
+<section class="section" id="collection"><div class="section-heading"><div><div class="eyebrow">OUR COLLECTION</div><h2>VEHICLE LINEUP.</h2></div><p>OSAMU WORKS JAPAN</p></div><div class="vehicle-grid" id="vehicleGrid"><div class="empty">Loading vehicle collection...</div></div></section>
+<section class="section" id="price"><div class="section-heading"><div><div class="eyebrow">OUR SERVICES</div><h2>PRICE LIST.</h2></div></div><div class="price-grid">
+<div class="price-card"><h3>Bodykit</h3><strong>$450</strong></div><div class="price-card"><h3>Vinyls</h3><strong>$100</strong></div><div class="price-card"><h3>Service</h3><strong>$6 / Component</strong></div><div class="price-card"><h3>Repaint</h3><strong>$208</strong></div>
+</div></section>
+<section class="about" id="about"><div class="section"><div class="about-content"><div class="eyebrow">ABOUT US</div><h2>OSAMU WORKS JAPAN.</h2><p>We don't build by the book, we write the blueprint. Others copy the shape, but they can't replicate the soul. Welcome To Osamu Works Japan, where idea cost a fortune because perfection has no discount.</p></div></div></section>
+<footer>© OSAMU WORKS JAPAN — ALL RIGHTS RESERVED.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ovdfaocwgrhgggulgmdy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_f8ZpZ5YUrBiPp_qup1bFnA_hLbdZP7V";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-const grid = document.getElementById("vehicleGrid");
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function statusLabel(status){
-  const labels = {
-    available:"Available",
-    forsale:"For Sale",
-    unavailable:"Unavailable",
-    notforsale:"Not For Sale"
-  };
-  return labels[status] || status;
-}
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const grid=document.getElementById("vehicleGrid");
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function statusLabel(s){return ({available:"Available",forsale:"For Sale",unavailable:"Unavailable",notforsale:"Not For Sale"})[s]||s;}
 async function loadVehicles(){
-  grid.innerHTML = '<div class="empty">Loading vehicle collection...</div>';
-
-  const {data,error} = await supabaseClient
-    .from("vehicles")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error(error);
-    grid.innerHTML =
-      '<div class="empty">Unable to load vehicle collection. Please try again later.</div>';
-    return;
-  }
-
-  if(!data || data.length === 0){
-    grid.innerHTML =
-      '<div class="empty">No vehicles have been added to the collection yet.</div>';
-    return;
-  }
-
-  grid.innerHTML = data.map(vehicle => `
-    <article class="vehicle-card">
-      <img
-        src="${escapeHTML(vehicle.image_url)}"
-        alt="${escapeHTML(vehicle.name)}"
-        loading="lazy"
-      >
-      <div class="vehicle-info">
-        <div class="vehicle-meta">
-          ${escapeHTML(vehicle.type)} · ${escapeHTML(vehicle.model)}
-        </div>
-        <h3>${escapeHTML(vehicle.name)}</h3>
-        <p>${escapeHTML(vehicle.description || "")}</p>
-        ${vehicle.value ? `
-          <div class="vehicle-value">${escapeHTML(vehicle.value)}</div>
-        ` : ""}
-        <span class="vehicle-status">
-          ${escapeHTML(statusLabel(vehicle.status))}
-        </span>
-      </div>
-    </article>
-  `).join("");
+ grid.innerHTML='<div class="empty">Loading vehicle collection...</div>';
+ const {data,error}=await supabaseClient.from("vehicles").select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);grid.innerHTML='<div class="empty">Unable to load vehicle collection. Please try again later.</div>';return;}
+ if(!data?.length){grid.innerHTML='<div class="empty">No vehicles have been added to the collection yet.</div>';return;}
+ grid.innerHTML=data.map(v=>`<article class="vehicle-card"><img src="${esc(v.image_url)}" alt="${esc(v.name)}" loading="lazy"><div class="vehicle-info"><div class="vehicle-meta">${esc(v.type)} · ${esc(v.model)}</div><h3>${esc(v.name)}</h3><p>${esc(v.description||"")}</p>${v.value?`<div class="vehicle-value">${esc(v.value)}</div>`:""}<span class="vehicle-status">${esc(statusLabel(v.status))}</span></div></article>`).join("");
 }
-
 loadVehicles();
 </script>
-
 </body>
 </html>
