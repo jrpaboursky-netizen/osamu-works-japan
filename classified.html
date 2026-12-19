@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>—</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ice:#78dff7;--pale:#dffaff;--black:#070b10;--muted:#7f9aa7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--black);color:var(--pale);font-family:"DM Sans",Arial,sans-serif}
+body{min-height:100vh;overflow:hidden;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 48%,#142c3a 0%,#0a141e 42%,#05080d 100%)}
+.crystal{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.crystal:before,.crystal:after{content:"";position:absolute;inset:-20%;background-repeat:no-repeat;opacity:.65}
+.crystal:before{background-image:linear-gradient(142deg,transparent 48%,rgba(104,218,246,.18) 49%,rgba(202,249,255,.65) 49.3%,rgba(61,177,216,.16) 50%,transparent 51%),linear-gradient(35deg,transparent 46%,rgba(112,222,247,.12) 47%,rgba(211,250,255,.42) 47.3%,rgba(57,167,210,.1) 48%,transparent 49%);background-size:480px 560px,620px 650px;background-position:-100px -80px, right -80px bottom -120px}
+.crystal:after{background-image:linear-gradient(120deg,transparent 45%,rgba(91,204,238,.16) 46%,rgba(222,252,255,.42) 46.3%,transparent 47%),linear-gradient(20deg,transparent 47%,rgba(96,206,239,.2) 48%,rgba(211,250,255,.38) 48.2%,transparent 49%);background-size:300px 420px,400px 500px;background-position:right 10% top -100px,left -100px bottom -130px;filter:blur(1px)}
+.frame{position:relative;z-index:1;width:min(880px,90vw);min-height:340px;display:grid;place-items:center;text-align:center;padding:50px 24px;border:1px solid rgba(119,222,248,.18);box-shadow:0 0 80px rgba(34,159,207,.08),inset 0 0 50px rgba(75,190,226,.035)}
+.frame:before,.frame:after{content:"";position:absolute;width:90px;height:90px;border-color:rgba(139,231,255,.65);border-style:solid;pointer-events:none}
+.frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px;clip-path:polygon(0 0,100% 0,0 100%)}
+.frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;clip-path:polygon(100% 100%,0 100%,100% 0)}
+.message{font-family:"Barlow Condensed",sans-serif;font-size:clamp(27px,5vw,48px);font-weight:500;letter-spacing:.5px;color:#e6faff;text-shadow:0 0 18px rgba(104,219,250,.35)}
+.sound{position:fixed;z-index:3;right:24px;top:22px;border:1px solid rgba(120,223,247,.45);background:rgba(4,12,19,.72);color:var(--ice);padding:11px 14px;font:600 10px "DM Sans",sans-serif;letter-spacing:1.6px;cursor:pointer}
+.sound:hover{background:rgba(74,185,220,.15)}
+.back{position:fixed;z-index:3;left:24px;top:25px;color:#7695a4;text-decoration:none;font-size:10px;letter-spacing:1.5px}
+@media(max-width:600px){.frame{min-height:260px}.sound{right:14px;top:14px}.back{left:14px;top:18px}}
+</style>
+</head>
+<body>
+<div class="crystal"></div>
+<a class="back" href="/">O-WORKS</a>
+<button class="sound" id="secretMusicToggle" type="button">♫ SOUNDTRACK · PLAY</button>
+<audio id="secretSoundtrack" preload="none" src="/assets/induction-kit.mp3"></audio>
+<main class="frame"><div class="message">you got the wrong pace, nothin' here..</div></main>
+<script>
+const audio=document.getElementById("secretSoundtrack");
+const toggle=document.getElementById("secretMusicToggle");
+toggle.addEventListener("click",async()=>{
+ if(audio.paused){try{await audio.play();toggle.textContent="♫ SOUNDTRACK · PAUSE";}catch(e){toggle.textContent="♫ TAP TO PLAY";}}
+ else{audio.pause();toggle.textContent="♫ SOUNDTRACK · PLAY";}
+});
+audio.addEventListener("ended",()=>toggle.textContent="♫ SOUNDTRACK · PLAY");
+</script>
+</body>
+</html>
