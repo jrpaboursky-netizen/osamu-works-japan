@@ -25,13 +25,15 @@
 .about{background:#15130e;color:var(--paper)}.about .section{padding-top:80px;padding-bottom:80px}.about-content{max-width:800px;margin:auto;text-align:center}.about-content h2{font-family:"Cormorant Garamond";font-size:clamp(40px,7vw,76px);font-style:italic;margin:18px 0}.about-content p{color:#c0b69f;line-height:2.1;font-size:13px}.about .eyebrow{color:var(--gold2)}
 .community{background:var(--gold);text-align:center}.community h2{font-family:"Barlow Condensed";font-size:clamp(40px,7vw,75px);margin:12px 0;text-transform:uppercase}.community p{font-size:12px;color:#4c412d;letter-spacing:1px}.community .cta{margin-top:15px}
 footer{background:var(--black);color:#a99970;padding:26px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Barlow Condensed";font-size:11px;letter-spacing:2px}
+.nav-sound,.secret-code{font:700 9px "DM Sans",Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;border:1px solid rgba(17,16,13,.65);background:transparent;color:var(--ink);padding:7px 9px;cursor:pointer;white-space:nowrap}.nav-sound:hover,.secret-code:hover{background:var(--black);color:var(--gold2)}.secret-code{font-family:"Barlow Condensed",sans-serif;letter-spacing:2px}
 @media(max-width:850px){.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-grid{grid-template-columns:repeat(2,1fr)}.nav-right{gap:14px}nav{gap:13px}}
-@media(max-width:580px){.nav{padding:13px 5%;align-items:flex-start}.logo{font-size:18px}.nav-right{display:block;text-align:right}.classified{display:inline-block;margin-bottom:8px}nav{gap:10px;justify-content:flex-end}nav a{font-size:8px;letter-spacing:1px}.hero{min-height:570px;padding:85px 7%}.hero h1{font-size:clamp(62px,16vw,90px)}.hero:after{inset:10px}.section{padding:65px 6%}.section-head{display:block}.section-head p{text-align:left;margin-top:15px}.vehicle-grid{grid-template-columns:1fr}.vehicle-card img{height:235px}.price-grid{gap:8px}.price-card{padding:18px 14px;min-height:135px}.price-card strong{font-size:25px}.ticker{gap:12px;font-size:9px}.vehicle-info p{min-height:0}}
+@media(max-width:580px){.nav{padding:13px 5%;align-items:flex-start}.logo{font-size:18px}.nav-right{display:block;text-align:right}.classified{display:inline-block;margin-bottom:8px}nav{gap:10px;justify-content:flex-end}nav a,nav button{font-size:8px;letter-spacing:1px}.hero{min-height:570px;padding:85px 7%}.hero h1{font-size:clamp(62px,16vw,90px)}.hero:after{inset:10px}.section{padding:65px 6%}.section-head{display:block}.section-head p{text-align:left;margin-top:15px}.vehicle-grid{grid-template-columns:1fr}.vehicle-card img{height:235px}.price-grid{gap:8px}.price-card{padding:18px 14px;min-height:135px}.price-card strong{font-size:25px}.ticker{gap:12px;font-size:9px}.vehicle-info p{min-height:0}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="nav"><a class="logo" href="#">OSAMU <span>WORKS JAPAN</span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#underground">Underground</a><a href="#workshop">Workshop</a></nav></div></div></header>
+<header><div class="nav"><a class="logo" href="#">OSAMU <span>WORKS JAPAN</span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#underground">Underground</a><a href="#workshop">Workshop</a><button class="nav-sound" id="mainMusicToggle" type="button" aria-label="Play Race Wars soundtrack">♫ SOUNDTRACK · PLAY</button><a class="secret-code" href="/k-09" aria-label="Open coded network">K-09 / 霧</a></nav>
+<audio id="mainSoundtrack" preload="none" src="/assets/race-wars.mp3"></audio></div></div></header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Japanese Automotive Culture · Est. OSAMU</div><h1>THE ART OF<br><em>being</em> <span>UNSEEN.</span></h1><p>NOT BUILT TO FOLLOW. BUILT TO SET THE STANDARD.<br>A PRIVATE ARCHIVE OF MACHINES, CRAFT, AND AUTOMOTIVE CULTURE.</p><div class="hero-bottom"><a class="cta" href="#yard">Enter The Archive ↗</a><span class="hero-note">For those who know the difference.</span></div></div></section>
 <div class="ticker"><span>CLASSIFIED AUTOMOTIVE ARCHIVE</span><span>✦</span><span>OSAMU WORKS JAPAN</span><span>✦</span><span>NO ORDINARY MACHINES</span></div>
 <section class="archive" id="yard"><div class="section"><div class="section-head"><div><div class="eyebrow">01 / Curated builds</div><h2>MODIFIED <em>Yard.</em></h2></div><p>Selected builds and custom machines from the Osamu archive.</p></div><div class="vehicle-grid" id="modifiedGrid"><div class="empty">Accessing the archive...</div></div></div></section>
@@ -62,6 +64,15 @@ async function loadVehicles(){
  $("officialGrid").innerHTML=groups.official.length?groups.official.map(card).join(""):empty("No official marketplace listings yet.");
  $("undergroundGrid").innerHTML=groups.underground.length?groups.underground.map(card).join(""):empty("No underground listings have been filed.");
 }
+const mainAudio=$("mainSoundtrack");
+const mainMusicToggle=$("mainMusicToggle");
+mainMusicToggle.addEventListener("click",async()=>{
+ if(mainAudio.paused){
+   try{await mainAudio.play();mainMusicToggle.textContent="♫ SOUNDTRACK · PAUSE";}
+   catch(e){mainMusicToggle.textContent="♫ TAP TO PLAY";}
+ }else{mainAudio.pause();mainMusicToggle.textContent="♫ SOUNDTRACK · PLAY";}
+});
+mainAudio.addEventListener("ended",()=>{mainMusicToggle.textContent="♫ SOUNDTRACK · PLAY";});
 loadVehicles();
 </script>
 </body>
