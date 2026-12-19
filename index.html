@@ -32,16 +32,16 @@ footer{background:var(--black);color:#a99970;padding:26px 5%;display:flex;justif
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="nav"><a class="logo" href="#">OSAMU <span>WORKS JAPAN</span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#underground">Underground</a><a href="#workshop">Workshop</a><button class="nav-sound" id="mainMusicToggle" type="button" aria-label="Play Race Wars soundtrack">♫ SOUNDTRACK · PLAY</button><a class="secret-code" href="/k-09" aria-label="Open coded network">K-09 / 霧</a></nav>
+<header><div class="nav"><a class="logo" href="#">OSAMU <span>WORKS JAPAN</span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#workshop">Workshop</a><button class="nav-sound" id="mainMusicToggle" type="button" aria-label="Play Race Wars soundtrack">♫ SOUNDTRACK · PLAY</button><a class="secret-code" href="/k-09" aria-label="Open coded network">K-09 / 霧</a></nav>
 <audio id="mainSoundtrack" preload="none" src="/assets/race-wars.mp3"></audio></div></div></header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Japanese Automotive Culture · Est. OSAMU</div><h1>THE ART OF<br><em>being</em> <span>UNSEEN.</span></h1><p>NOT BUILT TO FOLLOW. BUILT TO SET THE STANDARD.<br>A PRIVATE ARCHIVE OF MACHINES, CRAFT, AND AUTOMOTIVE CULTURE.</p><div class="hero-bottom"><a class="cta" href="#yard">Enter The Archive ↗</a><span class="hero-note">For those who know the difference.</span></div></div></section>
 <div class="ticker"><span>CLASSIFIED AUTOMOTIVE ARCHIVE</span><span>✦</span><span>OSAMU WORKS JAPAN</span><span>✦</span><span>NO ORDINARY MACHINES</span></div>
 <section class="archive" id="yard"><div class="section"><div class="section-head"><div><div class="eyebrow">01 / Curated builds</div><h2>MODIFIED <em>Yard.</em></h2></div><p>Selected builds and custom machines from the Osamu archive.</p></div><div class="vehicle-grid" id="modifiedGrid"><div class="empty">Accessing the archive...</div></div></div></section>
 <section class="archive" id="market"><div class="section"><div class="section-head"><div><div class="eyebrow">02 / Open listings</div><h2>OFFICIAL <em>Marketplace.</em></h2></div><p>Regular vehicle listings and availability for in-city roleplay transactions.</p></div><div class="vehicle-grid" id="officialGrid"><div class="empty">Accessing marketplace...</div></div></div></section>
-<section class="dark-section" id="underground"><div class="section"><div class="section-head"><div><div class="eyebrow">03 / Restricted file</div><h2>UNDERGROUND <em>Market.</em></h2></div><p>Fictional, in-character GTA SAMP roleplay listings only. Classified access.</p></div><div class="vehicle-grid" id="undergroundGrid"><div class="empty">No underground listings have been filed.</div></div></div></section>
-<section class="workshop" id="workshop"><div class="section"><div class="section-head"><div><div class="eyebrow">04 / Craft & engineering</div><h2>CUSTOM <em>Workshop.</em></h2></div><p>Precision work. Individual character. No shortcuts.</p></div><div class="price-grid"><div class="price-card"><span class="num">01 / Exterior</span><h3>Bodykit</h3><strong>$450</strong></div><div class="price-card"><span class="num">02 / Identity</span><h3>Vinyls</h3><strong>$100</strong></div><div class="price-card"><span class="num">03 / Maintenance</span><h3>Service</h3><strong>$6 <small>/ Component</small></strong></div><div class="price-card"><span class="num">04 / Finish</span><h3>Repaint</h3><strong>$208</strong></div></div></div></section>
-<section class="about" id="about"><div class="section"><div class="about-content"><div class="eyebrow">05 / The philosophy</div><h2>OSAMU WORKS JAPAN.</h2><p>We don't build by the book, we write the blueprint. Others copy the shape, but they can't replicate the soul. Welcome to Osamu Works Japan, where ideas cost a fortune because perfection has no discount.</p></div></div></section>
-<section class="community" id="community"><div class="section"><div class="eyebrow">06 / Private network</div><h2>JOIN THE COMMUNITY.</h2><p>Updates, builds, and roleplay transactions — all in one place.</p><a class="cta" href="https://discord.gg/UJqq8rYBu" target="_blank" rel="noopener noreferrer">Enter Discord ↗</a></div></section>
+
+<section class="workshop" id="workshop"><div class="section"><div class="section-head"><div><div class="eyebrow">03 / Craft & engineering</div><h2>CUSTOM <em>Workshop.</em></h2></div><p>Precision work. Individual character. No shortcuts.</p></div><div class="price-grid"><div class="price-card"><span class="num">01 / Exterior</span><h3>Bodykit</h3><strong>$450</strong></div><div class="price-card"><span class="num">02 / Identity</span><h3>Vinyls</h3><strong>$100</strong></div><div class="price-card"><span class="num">03 / Maintenance</span><h3>Service</h3><strong>$6 <small>/ Component</small></strong></div><div class="price-card"><span class="num">04 / Finish</span><h3>Repaint</h3><strong>$208</strong></div></div></div></section>
+<section class="about" id="about"><div class="section"><div class="about-content"><div class="eyebrow">04 / The philosophy</div><h2>OSAMU WORKS JAPAN.</h2><p>We don't build by the book, we write the blueprint. Others copy the shape, but they can't replicate the soul. Welcome to Osamu Works Japan, where ideas cost a fortune because perfection has no discount.</p></div></div></section>
+<section class="community" id="community"><div class="section"><div class="eyebrow">05 / Private network</div><h2>JOIN THE COMMUNITY.</h2><p>Updates, builds, and roleplay transactions — all in one place.</p><a class="cta" href="https://discord.gg/UJqq8rYBu" target="_blank" rel="noopener noreferrer">Enter Discord ↗</a></div></section>
 <footer><span>© OSAMU WORKS JAPAN — ALL RIGHTS RESERVED.</span><span>CLASSIFIED ARCHIVE / SAN ANDREAS</span><a href="/admin">ADMIN ACCESS ↗</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -54,15 +54,15 @@ function statusLabel(s){return ({available:"Available",forsale:"For Sale",unavai
 function card(v){return `<article class="vehicle-card"><img src="${esc(v.image_url)}" alt="${esc(v.name)}" loading="lazy"><div class="vehicle-info"><div class="vehicle-meta">${esc(v.type)} · ${esc(v.model)}</div><h3>${esc(v.name)}</h3><p>${esc(v.description||"")}</p><div class="vehicle-bottom">${v.value?`<span class="vehicle-value">${esc(v.value)}</span>`:"<span></span>"}<span class="vehicle-status">${esc(statusLabel(v.status))}</span></div></div></article>`;}
 function empty(msg){return `<div class="empty">${msg}</div>`;}
 async function loadVehicles(){
- const ids=["modifiedGrid","officialGrid","undergroundGrid"];
+ const ids=["modifiedGrid","officialGrid"];
  ids.forEach(id=>$(id).innerHTML=empty("Accessing archive..."));
  const {data,error}=await supabaseClient.from("vehicles").select("*").order("created_at",{ascending:false});
  if(error){console.error(error);ids.forEach(id=>$(id).innerHTML=empty("Archive temporarily unavailable."));return;}
- const groups={modified:[],official:[],underground:[]};
+ const groups={modified:[],official:[]};
  (data||[]).forEach(v=>{const category=v.category||"modified";if(groups[category])groups[category].push(v);});
  $("modifiedGrid").innerHTML=groups.modified.length?groups.modified.map(card).join(""):empty("No modified builds have been filed yet.");
  $("officialGrid").innerHTML=groups.official.length?groups.official.map(card).join(""):empty("No official marketplace listings yet.");
- $("undergroundGrid").innerHTML=groups.underground.length?groups.underground.map(card).join(""):empty("No underground listings have been filed.");
+
 }
 const mainAudio=$("mainSoundtrack");
 const mainMusicToggle=$("mainMusicToggle");
