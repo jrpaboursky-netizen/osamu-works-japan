@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d13">
-<title>—</title>
+<title>CLASSIFIED ARCHIVE — O-WORKS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,12 +12,23 @@
 :root{--ice:#78dff7;--pale:#dffaff;--black:#070b10;--muted:#7f9aa7}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--black);color:var(--pale);font-family:"DM Sans",Arial,sans-serif}
-body{min-height:100vh;overflow:hidden;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 48%,#142c3a 0%,#0a141e 42%,#05080d 100%)}
+body{min-height:100vh;overflow-x:hidden;display:block;position:relative;background:radial-gradient(ellipse at 50% 48%,#142c3a 0%,#0a141e 42%,#05080d 100%)}
 .crystal{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .crystal:before,.crystal:after{content:"";position:absolute;inset:-20%;background-repeat:no-repeat;opacity:.65}
 .crystal:before{background-image:linear-gradient(142deg,transparent 48%,rgba(104,218,246,.18) 49%,rgba(202,249,255,.65) 49.3%,rgba(61,177,216,.16) 50%,transparent 51%),linear-gradient(35deg,transparent 46%,rgba(112,222,247,.12) 47%,rgba(211,250,255,.42) 47.3%,rgba(57,167,210,.1) 48%,transparent 49%);background-size:480px 560px,620px 650px;background-position:-100px -80px, right -80px bottom -120px}
 .crystal:after{background-image:linear-gradient(120deg,transparent 45%,rgba(91,204,238,.16) 46%,rgba(222,252,255,.42) 46.3%,transparent 47%),linear-gradient(20deg,transparent 47%,rgba(96,206,239,.2) 48%,rgba(211,250,255,.38) 48.2%,transparent 49%);background-size:300px 420px,400px 500px;background-position:right 10% top -100px,left -100px bottom -130px;filter:blur(1px)}
-.frame{position:relative;z-index:1;width:min(880px,90vw);min-height:340px;display:grid;place-items:center;text-align:center;padding:50px 24px;border:1px solid rgba(119,222,248,.18);box-shadow:0 0 80px rgba(34,159,207,.08),inset 0 0 50px rgba(75,190,226,.035)}
+.intro{position:relative;z-index:1;max-width:1180px;margin:100px auto 32px;padding:30px 24px;text-align:center;border:1px solid rgba(119,222,248,.18);box-shadow:0 0 80px rgba(34,159,207,.08),inset 0 0 50px rgba(75,190,226,.035)}
+.archive{position:relative;z-index:1;max-width:1180px;margin:0 auto 80px;padding:0 20px}
+.archive-head{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(120,223,247,.25);padding-bottom:14px;margin-bottom:22px}
+.archive-head h2{margin:0;font:600 26px "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#dffaff}
+.archive-head p{margin:0;color:var(--muted);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.unit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.unit{border:1px solid rgba(120,223,247,.2);background:rgba(5,13,20,.8);overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.unit-photo{height:220px;position:relative;overflow:hidden;background:#0c1a24}
+.unit-photo img{width:100%;height:100%;object-fit:cover;filter:blur(13px) brightness(.72) saturate(.75);transform:scale(1.12);display:block}
+.unit-photo:after{content:"RESTRICTED VISUAL / IDENTITY MASKED";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:15px;color:#dffaff;font:600 11px "DM Sans",sans-serif;letter-spacing:2px;text-shadow:0 0 12px #000;background:linear-gradient(0deg,rgba(4,10,16,.4),transparent)}
+.unit-info{padding:17px}.unit-label{font:600 10px "DM Sans",sans-serif;letter-spacing:2px;color:#83dff5;text-transform:uppercase}.unit-price{font:600 30px "Barlow Condensed",sans-serif;color:#e9fbff;margin-top:8px}.unit-status{display:inline-block;margin-top:10px;padding:5px 8px;border:1px solid rgba(120,223,247,.35);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#b5dbe7}.empty{grid-column:1/-1;text-align:center;border:1px dashed rgba(120,223,247,.25);padding:35px 18px;color:#8aa9b5;font-size:12px;letter-spacing:1px}
+@media(max-width:760px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-photo{height:180px}}@media(max-width:520px){.intro{margin:82px 15px 25px;padding:24px 16px}.archive{padding:0 15px}.unit-grid{grid-template-columns:1fr}.unit-photo{height:210px}.archive-head{display:block}.archive-head p{margin-top:8px}}
 .frame:before,.frame:after{content:"";position:absolute;width:90px;height:90px;border-color:rgba(139,231,255,.65);border-style:solid;pointer-events:none}
 .frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px;clip-path:polygon(0 0,100% 0,0 100%)}
 .frame:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;clip-path:polygon(100% 100%,0 100%,100% 0)}
@@ -33,8 +44,21 @@ body{min-height:100vh;overflow:hidden;display:grid;place-items:center;position:r
 <a class="back" href="/">O-WORKS</a>
 <button class="sound" id="secretMusicToggle" type="button">♫ SOUNDTRACK · PLAY</button>
 <audio id="secretSoundtrack" preload="none" src="/assets/induction-kit.mp3"></audio>
-<main class="frame"><div class="message">you got to wrong pace..</div></main>
+<main><section class="intro"><div class="message">you got the wrong place, nothin' here..</div></section><section class="archive"><div class="archive-head"><div><h2>Restricted Inventory</h2><p>O-WORKS / Classified Network</p></div><p>Visual identity masked</p></div><div class="unit-grid" id="classifiedGrid"><div class="empty">Loading restricted inventory...</div></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://ovdfaocwgrhgggulgmdy.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_f8ZpZ5YUrBiPp_qup1bFnA_hLbdZP7V";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const grid=document.getElementById("classifiedGrid");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+async function loadClassified(){
+ const {data,error}=await db.from("vehicles").select("image_url,value,status").eq("category","classified").order("created_at",{ascending:false});
+ if(error){console.error(error);grid.innerHTML='<div class="empty">Inventory temporarily unavailable.</div>';return;}
+ if(!data?.length){grid.innerHTML='<div class="empty">No classified listings available.</div>';return;}
+ grid.innerHTML=data.map(v=>`<article class="unit"><div class="unit-photo"><img src="${esc(v.image_url)}" alt="Restricted vehicle image" loading="lazy"></div><div class="unit-info"><div class="unit-label">Unit identity withheld</div><div class="unit-price">${v.value?esc(v.value):"PRICE ON REQUEST"}</div><span class="unit-status">${esc(({available:"Available",forsale:"For Sale",unavailable:"Unavailable",notforsale:"Not For Sale"})[v.status]||v.status||"Status withheld")}</span></div></article>`).join("");
+}
+loadClassified();
 const audio=document.getElementById("secretSoundtrack");
 const toggle=document.getElementById("secretMusicToggle");
 toggle.addEventListener("click",async()=>{
