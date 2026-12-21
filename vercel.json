@@ -7,6 +7,10 @@
     {
       "source": "/k-09",
       "destination": "/classified.html"
+    },
+    {
+      "source": "/slap-stickers",
+      "destination": "/slap-stickers.html"
     }
   ]
 }
