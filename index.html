@@ -28,17 +28,29 @@ footer{background:var(--black);color:#aeb7c0;padding:26px 5%;display:flex;justif
 .nav-sound,.secret-code{font:700 9px "DM Sans",Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;border:1px solid rgba(17,16,13,.65);background:transparent;color:var(--ink);padding:7px 9px;cursor:pointer;white-space:nowrap}.nav-sound:hover,.secret-code:hover{background:var(--black);color:var(--gold2)}.secret-code{font-family:"Barlow Condensed",sans-serif;letter-spacing:2px}
 @media(max-width:850px){.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-grid{grid-template-columns:repeat(2,1fr)}.nav-right{gap:14px}nav{gap:13px}}
 @media(max-width:580px){.nav{padding:13px 5%;align-items:flex-start}.logo{font-size:18px}.nav-right{display:block;text-align:right}.classified{display:inline-block;margin-bottom:8px}nav{gap:10px;justify-content:flex-end}nav a,nav button{font-size:8px;letter-spacing:1px}.hero{min-height:570px;padding:85px 7%}.hero h1{font-size:clamp(62px,16vw,90px)}.hero:after{inset:10px}.section{padding:65px 6%}.section-head{display:block}.section-head p{text-align:left;margin-top:15px}.vehicle-grid{grid-template-columns:1fr}.vehicle-card img{height:235px}.price-grid{gap:8px}.price-card{padding:18px 14px;min-height:135px}.price-card strong{font-size:25px}.ticker{gap:12px;font-size:9px}.vehicle-info p{min-height:0}}
+
+/* HALL OF FAME — monochrome silver archive */
+.achievement-section{background:linear-gradient(135deg,#101216,#1a1e23 55%,#0d0f12);color:#eef1f4;border-top:1px solid #8e969f;border-bottom:1px solid #59616a}
+.achievement-section .section-head{border-color:#555d66}.achievement-section .section-head p{color:#aeb6bf}.achievement-section .eyebrow{color:#c6cbd1}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.achievement-card{background:linear-gradient(145deg,#242a31,#111419);border:1px solid #626b75;box-shadow:0 14px 35px rgba(0,0,0,.28);min-width:0}
+.achievement-card img{width:100%;height:230px;display:block;object-fit:cover;background:#171b20;filter:saturate(.78)}
+.achievement-copy{padding:18px 19px 20px}.achievement-number{font:700 10px 'DM Sans',sans-serif;letter-spacing:2px;color:#aeb7c0}.achievement-copy h3{font:700 26px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;margin:7px 0 5px;color:#f1f3f5}.achievement-copy p{font-size:12px;line-height:1.8;color:#b9c0c8;margin:0;white-space:pre-wrap}
+.achievement-empty{border:1px dashed #66707a;padding:32px;text-align:center;color:#b7bec6;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+@media(max-width:580px){.achievement-grid{grid-template-columns:1fr}.achievement-card img{height:220px}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="nav"><a class="logo" href="/"><span class="brand-name">OSAMU <i>WORKS JAPAN</i></span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#workshop">Workshop</a><a href="/slap-stickers.html">Slap Stickers</a><button class="nav-sound" id="mainMusicToggle" type="button" aria-label="Play Race Wars soundtrack">♫ SOUNDTRACK · PLAY</button><a class="secret-code" href="/classified.html" aria-label="Open coded network">K-09 / 霧</a></nav>
+<header><div class="nav"><a class="logo" href="/"><span class="brand-name">OSAMU <i>WORKS JAPAN</i></span></a><div class="nav-right"><div class="classified">RESTRICTED ACCESS · OWJ-01</div><nav><a href="#yard">Modified Yard</a><a href="#market">Marketplace</a><a href="#workshop">Workshop</a><a href="/slap-stickers.html">Slap Stickers</a><a href="#achievements">Hall of Fame</a><button class="nav-sound" id="mainMusicToggle" type="button" aria-label="Play Race Wars soundtrack">♫ SOUNDTRACK · PLAY</button><a class="secret-code" href="/classified.html" aria-label="Open coded network">K-09 / 霧</a></nav>
 <audio id="mainSoundtrack" preload="none" src="/assets/race-wars.mp3"></audio></div></div></header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Japanese Automotive Culture · Est. OSAMU</div><h1>THE ART OF<br><em>being</em> <span>UNSEEN.</span></h1><p>NOT BUILT TO FOLLOW. BUILT TO SET THE STANDARD.<br>A PRIVATE ARCHIVE OF MACHINES, CRAFT, AND AUTOMOTIVE CULTURE.</p><div class="hero-bottom"><a class="cta" href="#yard">Enter The Archive ↗</a><span class="hero-note">For those who know the difference.</span></div></div></section>
 <div class="ticker"><span>CLASSIFIED AUTOMOTIVE ARCHIVE</span><span>✦</span><span>OSAMU WORKS JAPAN</span><span>✦</span><span>NO ORDINARY MACHINES</span></div>
 <section class="archive" id="yard"><div class="section"><div class="section-head"><div><div class="eyebrow">01 / Curated builds</div><h2>MODIFIED <em>Yard.</em></h2></div><p>Selected builds and custom machines from the Osamu archive.</p></div><div class="vehicle-grid" id="modifiedGrid"><div class="empty">Accessing the archive...</div></div></div></section>
 <section class="archive" id="market"><div class="section"><div class="section-head"><div><div class="eyebrow">02 / Open listings</div><h2>OFFICIAL <em>Marketplace.</em></h2></div><p>Regular vehicle listings and availability for in-city roleplay transactions.</p></div><div class="vehicle-grid" id="officialGrid"><div class="empty">Accessing marketplace...</div></div></div></section>
 
+<section class="achievement-section" id="achievements"><div class="section"><div class="section-head"><div><div class="eyebrow">03 / Records of distinction</div><h2>HALL OF <em>Fame.</em></h2></div><p>A visual record of achievements, events, and milestones from the Osamu Works Japan archive.</p></div><div class="achievement-grid" id="achievementGrid"><div class="achievement-empty">Loading achievement records...</div></div></div></section>
 <section class="workshop" id="workshop"><div class="section"><div class="section-head"><div><div class="eyebrow">03 / Craft & engineering</div><h2>CUSTOM <em>Workshop.</em></h2></div><p>Precision work. Individual character. No shortcuts.</p></div><div class="price-grid"><div class="price-card"><span class="num">01 / Exterior</span><h3>Bodykit</h3><strong>$450</strong></div><div class="price-card"><span class="num">02 / Identity</span><h3>Vinyls</h3><strong>$100</strong></div><div class="price-card"><span class="num">03 / Maintenance</span><h3>Service</h3><strong>$6 <small>/ Component</small></strong></div><div class="price-card"><span class="num">04 / Finish</span><h3>Repaint</h3><strong>$208</strong></div></div></div></section>
 <section class="about" id="about"><div class="section"><div class="about-content"><div class="eyebrow">04 / The philosophy</div><h2>OSAMU WORKS JAPAN.</h2><p>We don't build by the book, we write the blueprint. Others copy the shape, but they can't replicate the soul. Welcome to Osamu Works Japan, where ideas cost a fortune because perfection has no discount.</p></div></div></section>
 <section class="community" id="community"><div class="section"><div class="eyebrow">05 / Private network</div><h2>JOIN THE COMMUNITY.</h2><p>Updates, builds, and roleplay transactions — all in one place.</p><a class="cta" href="https://discord.gg/UJqq8rYBu" target="_blank" rel="noopener noreferrer">Enter Discord ↗</a></div></section>
@@ -53,6 +65,13 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function statusLabel(s){return ({available:"Available",forsale:"For Sale",unavailable:"Unavailable",notforsale:"Not For Sale"})[s]||s;}
 function card(v){return `<article class="vehicle-card"><img src="${esc(v.image_url)}" alt="${esc(v.name)}" loading="lazy"><div class="vehicle-info"><div class="vehicle-meta">${esc(v.type)} · ${esc(v.model)}</div><h3>${esc(v.name)}</h3><p>${esc(v.description||"")}</p><div class="vehicle-bottom">${v.value?`<span class="vehicle-value">${esc(v.value)}</span>`:"<span></span>"}<span class="vehicle-status">${esc(statusLabel(v.status))}</span></div></div></article>`;}
 function empty(msg){return `<div class="empty">${msg}</div>`;}
+async function loadAchievements(){
+ const host=$("achievementGrid");if(!host)return;
+ const {data,error}=await supabaseClient.from("achievements").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){console.error(error);host.innerHTML='<div class="achievement-empty">Achievement archive temporarily unavailable.</div>';return;}
+ if(!data||!data.length){host.innerHTML='<div class="achievement-empty">No achievements have been filed yet.</div>';return;}
+ host.innerHTML=data.map((a,i)=>`<article class="achievement-card"><img src="${esc(a.image_url)}" alt="${esc(a.title)}" loading="lazy"><div class="achievement-copy"><div class="achievement-number">RECORD ${String(i+1).padStart(2,'0')}${a.year?` · ${esc(a.year)}`:''}</div><h3>${esc(a.title)}</h3>${a.description?`<p>${esc(a.description)}</p>`:''}</div></article>`).join("");
+}
 async function loadVehicles(){
  const ids=["modifiedGrid","officialGrid"];
  ids.forEach(id=>$(id).innerHTML=empty("Accessing archive..."));
@@ -74,6 +93,7 @@ mainMusicToggle.addEventListener("click",async()=>{
 });
 mainAudio.addEventListener("ended",()=>{mainMusicToggle.textContent="♫ SOUNDTRACK · PLAY";});
 loadVehicles();
+loadAchievements();
 </script>
 </body>
 </html>
