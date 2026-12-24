@@ -10,7 +10,7 @@
 </style></head>
 <body>
 <header><div class="logo">OSAMU <span>WORKS JAPAN / ADMIN</span></div><a href="/" class="muted">VIEW ARCHIVE ↗</a></header>
-<main><h1>Archive Management</h1><p class="muted">Restricted administration panel · Manage public and classified vehicle listings.</p><div id="notice" class="message hidden"></div>
+<main><h1>Archive Management</h1><p class="muted">Restricted administration panel · Manage archive listings, Slap Stickers, and Hall of Fame records.</p><div id="notice" class="message hidden"></div>
 <section id="loginPanel" class="panel"><h2>Admin Authentication</h2><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn">Sign In</button></section>
 <section id="dashboard" class="hidden"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 id="formTitle">File New Vehicle</h2><button class="secondary" id="logoutBtn">Sign Out</button></div>
 <form id="vehicleForm"><input id="vehicleId" type="hidden">
@@ -31,7 +31,17 @@
 <label>Sticker Image *</label><input id="stickerImage" type="file" accept="image/jpeg,image/png,image/webp">
 <p class="hint" id="stickerImageHint">Choose a sticker image.</p>
 <button type="submit" id="saveStickerBtn">Upload Sticker</button><button type="button" class="secondary hidden" id="cancelStickerEdit">Cancel Edit</button>
-</form><div class="sticker-admin-list" id="stickerList">Loading stickers...</div></div><div class="panel"><h2>Current Archive Files</h2><div id="vehicleList" class="muted">Loading...</div></div></section></main>
+</form><div class="sticker-admin-list" id="stickerList">Loading stickers...</div></div>
+<div class="panel" id="achievementPanel"><h2>Hall of Fame / Achievements</h2><p class="hint">Add a title and its own achievement photo. JPG, PNG, or WebP · max 5 MB. Use the order number to arrange the public list.</p>
+<form id="achievementForm"><input id="achievementId" type="hidden">
+<label>Achievement Title *</label><input id="achievementTitle" required maxlength="120" placeholder="Example: 1st Place — Event Name">
+<label>Year / Event Date</label><input id="achievementYear" maxlength="40" placeholder="Example: 2026">
+<label>Description</label><textarea id="achievementDescription" maxlength="700" placeholder="Optional achievement details"></textarea>
+<label>Display Order</label><input id="achievementOrder" type="number" min="0" step="1" value="0">
+<label>Achievement Photo *</label><input id="achievementImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint" id="achievementImageHint">Choose the photo for this achievement.</p>
+<button type="submit" id="saveAchievementBtn">Add Achievement</button><button type="button" class="secondary hidden" id="cancelAchievementEdit">Cancel Edit</button>
+</form><div class="sticker-admin-list" id="achievementList">Loading achievements...</div></div>
+<div class="panel"><h2>Current Archive Files</h2><div id="vehicleList" class="muted">Loading...</div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://ovdfaocwgrhgggulgmdy.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_f8ZpZ5YUrBiPp_qup1bFnA_hLbdZP7V";
@@ -41,7 +51,7 @@ function note(msg){$("notice").textContent=msg;$("notice").classList.remove("hid
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 const categoryLabel=c=>({modified:"Modified Yard",official:"Official Marketplace",classified:"Classified Inventory"})[c]||"Archived";
 async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){if(session.user.id!==ADMIN_UID){await db.auth.signOut();note("This account is not authorized as the showroom admin.");return}showDashboard()}}
-function showDashboard(){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadStickers()}
+function showDashboard(){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadStickers();loadAchievements()}
 $("loginBtn").addEventListener("click",async()=>{clearNote();$("loginBtn").disabled=true;const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginBtn").disabled=false;if(error){note("Login failed: "+error.message);return}if(data.user.id!==ADMIN_UID){await db.auth.signOut();note("This account is not authorized as the showroom admin.");return}showDashboard()});
 $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.reload()});
 async function loadList(){$("vehicleList").textContent="Loading...";const {data,error}=await db.from("vehicles").select("*").neq("category","underground").order("created_at",{ascending:false});if(error){$("vehicleList").textContent="Could not load vehicles: "+error.message;return}if(!data.length){$("vehicleList").textContent="No vehicles added yet.";return}
@@ -126,6 +136,45 @@ $("stickerForm").addEventListener("submit",async e=>{
   if(uploadedPath)await db.storage.from(BUCKET).remove([uploadedPath]);
   note("Could not save sticker: "+(err.message||String(err)));
  }finally{$("saveStickerBtn").disabled=false;}
+});
+
+
+const ACHIEVEMENT_FOLDER="achievements/";
+function resetAchievementForm(){
+ $("achievementForm").reset();$("achievementId").value="";$("achievementOrder").value="0";$("achievementImage").required=true;
+ $("achievementImageHint").textContent="Choose the photo for this achievement.";$("saveAchievementBtn").textContent="Add Achievement";$("cancelAchievementEdit").classList.add("hidden");
+}
+$("cancelAchievementEdit").addEventListener("click",resetAchievementForm);
+async function loadAchievements(){
+ $("achievementList").textContent="Loading achievements...";
+ const {data,error}=await db.from("achievements").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){$("achievementList").textContent="Could not load achievements: "+error.message+" — run achievements-supabase.sql first.";return;}
+ if(!data.length){$("achievementList").textContent="No achievements added yet.";return;}
+ $("achievementList").innerHTML=data.map(a=>`<article class="sticker-admin-card"><img src="${esc(a.image_url)}" alt="${esc(a.title)}"><h3>${esc(a.title)}</h3><p>${esc(a.year||"")} · Order ${esc(a.sort_order??0)}<br>${esc(a.description||"")}</p><div class="actions"><button type="button" class="secondary" onclick="editAchievement('${a.id}')">Edit</button><button type="button" class="danger" onclick="deleteAchievement('${a.id}')">Delete</button></div></article>`).join("");
+}
+window.editAchievement=async id=>{
+ const {data,error}=await db.from("achievements").select("*").eq("id",id).single();if(error){note("Could not open achievement: "+error.message);return;}
+ $("achievementId").value=data.id;$("achievementTitle").value=data.title;$("achievementYear").value=data.year||"";$("achievementDescription").value=data.description||"";$("achievementOrder").value=data.sort_order??0;
+ $("achievementImage").required=false;$("achievementImageHint").textContent="Leave empty to keep the current photo.";$("saveAchievementBtn").textContent="Save Achievement Changes";$("cancelAchievementEdit").classList.remove("hidden");$("achievementPanel").scrollIntoView({behavior:"smooth",block:"start"});
+};
+window.deleteAchievement=async id=>{
+ if(!confirm("Delete this achievement record?"))return;
+ const {data,error}=await db.from("achievements").select("storage_path").eq("id",id).single();if(error){note("Could not find achievement: "+error.message);return;}
+ const {error:delError}=await db.from("achievements").delete().eq("id",id);if(delError){note("Delete failed: "+delError.message);return;}
+ if(data.storage_path){const {error:storageError}=await db.storage.from(BUCKET).remove([data.storage_path]);if(storageError)note("Achievement deleted, photo cleanup failed: "+storageError.message);else note("Achievement deleted.");}else note("Achievement deleted.");loadAchievements();
+};
+$("achievementForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearNote();$("saveAchievementBtn").disabled=true;let uploadedPath=null;
+ try{
+  const id=$("achievementId").value,file=$("achievementImage").files[0];if(!id&&!file)throw new Error("Choose an achievement photo first.");
+  if(file&&file.size>5*1024*1024)throw new Error("Photo exceeds the 5 MB limit.");if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Use JPG, PNG, or WebP format.");
+  const record={title:$("achievementTitle").value.trim(),year:$("achievementYear").value.trim()||null,description:$("achievementDescription").value.trim()||null,sort_order:Math.max(0,parseInt($("achievementOrder").value||"0",10))};
+  if(file){const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];uploadedPath=ACHIEVEMENT_FOLDER+crypto.randomUUID()+"."+ext;const {error:upErr}=await db.storage.from(BUCKET).upload(uploadedPath,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(upErr)throw upErr;record.storage_path=uploadedPath;record.image_url=db.storage.from(BUCKET).getPublicUrl(uploadedPath).data.publicUrl;}
+  if(id){const {data:old,error:oldErr}=await db.from("achievements").select("storage_path").eq("id",id).single();if(oldErr)throw oldErr;const {error:updateErr}=await db.from("achievements").update(record).eq("id",id);if(updateErr)throw updateErr;if(file&&old.storage_path)await db.storage.from(BUCKET).remove([old.storage_path]);}
+  else{const {error:insertErr}=await db.from("achievements").insert(record);if(insertErr)throw insertErr;}
+  note(id?"Achievement updated.":"Achievement added.");resetAchievementForm();loadAchievements();
+ }catch(err){if(uploadedPath)await db.storage.from(BUCKET).remove([uploadedPath]);note("Could not save achievement: "+(err.message||String(err)));}
+ finally{$("saveAchievementBtn").disabled=false;}
 });
 
 db.auth.onAuthStateChange((_event,session)=>{if(!session){$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")}});
